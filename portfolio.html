@@ -1,0 +1,428 @@
+<title>Qualified Carpentry Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: six US-Letter sheets. Dark brand covers bookend white interior pages; wide uppercase headings echo the logo lettering. */
+:root {
+  --ink: #0E1410;        /* near-black, green-tinted (cover ground) */
+  --char: #1A231D;       /* raised dark panel */
+  --green: #41C650;      /* brand green from logo */
+  --green-deep: #106C20; /* logo outline green, used for text on white */
+  --paper: #FFFFFF;
+  --mist: #EEF4EF;       /* light green-grey fill */
+  --rule: #D3DED6;
+  --muted: #56635A;
+  --text: #18201B;
+  --on-dark: #E9F1EB;
+  --on-dark-muted: #9DB0A3;
+  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: #C9D2CB;
+  color: var(--text);
+  font-family: var(--body);
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.deck { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.fit { width: 8.5in; max-width: 100%; }
+.fit > .page { transform-origin: top left; }
+.page {
+  width: 8.5in; height: 11in; overflow: hidden; position: relative;
+  background: var(--paper); box-shadow: 0 10px 30px rgba(14,20,16,.25);
+  padding: 0.6in 0.65in; display: flex; flex-direction: column;
+}
+.page.dark { background: var(--ink); color: var(--on-dark); }
+
+/* Type */
+.eyebrow {
+  font-family: var(--display); font-stretch: 125%; font-weight: 700;
+  font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--green-deep);
+}
+.dark .eyebrow { color: var(--green); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 34pt; line-height: 1.02; font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.005em; }
+h2 { font-size: 22pt; line-height: 1.08; font-weight: 800; font-stretch: 112%; text-transform: uppercase; }
+h3 { font-size: 11pt; line-height: 1.2; font-weight: 700; font-stretch: 110%; text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 0; font-size: 9.6pt; line-height: 1.55; }
+.lead { font-size: 11.5pt; line-height: 1.5; }
+.muted { color: var(--muted); }
+.dark .muted { color: var(--on-dark-muted); }
+.green { color: var(--green); }
+
+/* Running header / footer on interior pages */
+.runhead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1.5px solid var(--text); margin-bottom: 26px; }
+.runhead .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; }
+.runhead img { height: 30px; width: auto; }
+.runhead .sec { font-family: var(--display); font-stretch: 125%; font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); letter-spacing: .03em; }
+.dark .foot { border-top-color: #2C3830; color: var(--on-dark-muted); }
+
+/* Photo frames: blank space for real job photos */
+.photo {
+  position: relative; background: var(--mist); border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
+}
+.dark .photo { background: var(--char); border-color: #2C3830; }
+.photo .ph { font-family: var(--display); font-stretch: 125%; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: #9AAA9F; text-align: center; line-height: 1.6; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo.filled .ph { display: none; }
+.photo input { display: none; }
+.photo:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.tag { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--green); font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; padding: 5px 9px; z-index: 2; }
+
+/* ---------- Page 1: cover ---------- */
+.cover { padding: 0; }
+.cover .top { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+.cover .left { padding: 0.6in 0.5in 0.5in 0.65in; display: flex; flex-direction: column; gap: 22px; }
+.cover .left img.logo { width: 3.1in; height: auto; margin-left: -6px; }
+.cover h1 { color: #fff; }
+.cover h1 span { color: var(--green); }
+.cover .photo { border: 0; border-left: 6px solid var(--green); }
+.cover .services { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.cover .services li { font-size: 9.5pt; padding-left: 16px; position: relative; color: var(--on-dark); }
+.cover .services li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--green); transform: rotate(45deg); }
+.cover .bottom { background: var(--green); color: var(--ink); padding: 0.32in 0.65in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; align-items: end; }
+.cover .bottom .k { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
+.cover .bottom .v { font-size: 10.5pt; font-weight: 600; }
+.cover .bottom .big { font-family: var(--display); font-stretch: 110%; font-weight: 800; font-size: 17pt; }
+.prepared { border-bottom: 1.5px solid var(--ink); min-height: 1.5em; font-size: 10.5pt; font-weight: 600; outline: none; }
+
+/* ---------- Page 2: about ---------- */
+.about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.4in; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--text); border-bottom: 1px solid var(--rule); margin: 24px 0 22px; }
+.stat { padding: 14px 12px 14px 0; }
+.stat + .stat { padding-left: 14px; border-left: 1px solid var(--rule); }
+.stat .n { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 24pt; line-height: 1; color: var(--green-deep); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 8pt; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.pillars { display: grid; gap: 14px; }
+.pillar h3 { margin-bottom: 4px; }
+.quote { background: var(--ink); color: var(--on-dark); padding: 22px 22px 20px; }
+.quote p { font-size: 10.5pt; line-height: 1.55; }
+.quote .who { margin-top: 14px; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+.pm { margin-top: 18px; border: 1.5px solid var(--text); padding: 18px 20px; }
+.pm ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.pm li { font-size: 9pt; line-height: 1.45; padding-left: 18px; position: relative; }
+.pm li::before { content: ""; position: absolute; left: 0; top: .35em; width: 9px; height: 5px; border-left: 2px solid var(--green-deep); border-bottom: 2px solid var(--green-deep); transform: rotate(-45deg); }
+.pm li b { display: block; font-weight: 700; }
+
+/* ---------- Page 3: services ---------- */
+.svc-list { display: grid; gap: 0; margin-top: 22px; }
+.svc { display: grid; grid-template-columns: 1.55in 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); align-items: start; }
+.svc:last-child { border-bottom: 1px solid var(--rule); }
+.svc .photo { height: 1.25in; }
+.svc { padding: 15px 0; }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 1.75in; margin-bottom: 22px; }
+.svc h3 { margin-bottom: 5px; }
+.svc p { font-size: 9.2pt; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.chips span { font-size: 7.5pt; font-weight: 600; padding: 3px 8px; background: var(--mist); color: var(--green-deep); border: 1px solid var(--rule); }
+
+/* ---------- Page 4: featured ---------- */
+.feat-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.35in; align-items: end; margin-bottom: 20px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 8.8pt; border-left: 3px solid var(--green); padding-left: 14px; }
+.facts dt { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.facts dd { margin: 0; font-weight: 600; }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 3.6in; }
+.detail-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; height: 1.55in; margin-top: 10px; }
+.scope { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35in; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 8px 0 0; display: grid; gap: 7px; }
+.steps li { counter-increment: s; font-size: 8.8pt; line-height: 1.45; padding-left: 24px; position: relative; }
+.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--display); font-weight: 800; font-size: 8pt; color: var(--green-deep); }
+
+/* ---------- Page 5: gallery ---------- */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 2.35in; gap: 12px; margin-top: 20px; }
+.gallery figure { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.gallery .photo { flex: 1; }
+.gallery figcaption { padding-top: 7px; display: flex; justify-content: space-between; gap: 10px; font-size: 8.5pt; }
+.gallery figcaption b { font-weight: 700; outline: none; }
+.gallery figcaption span { color: var(--muted); outline: none; }
+.gallery .wide { grid-column: span 2; }
+
+/* ---------- Page 6: process + contact ---------- */
+.process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 26px 0 30px; border-top: 1px solid #2C3830; }
+.process > div { padding: 18px 16px 0 0; }
+.process > div + div { padding-left: 16px; border-left: 1px solid #2C3830; }
+.process .n { font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: 30pt; color: var(--green); line-height: 1; }
+.process h3 { color: #fff; margin: 12px 0 6px; font-size: 10pt; }
+.process p { font-size: 8.6pt; color: var(--on-dark-muted); }
+.contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0.4in; align-items: center; background: var(--char); padding: 26px 28px; border-left: 6px solid var(--green); }
+.contact .rows { display: grid; gap: 12px; }
+.contact .k { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-muted); }
+.contact .v { font-size: 12pt; font-weight: 600; color: #fff; margin-top: 2px; }
+.contact .phone { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 24pt; color: var(--green); }
+.closing-logo { display: flex; justify-content: center; }
+.closing-logo img { width: 2.6in; height: auto; }
+.areas { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--on-dark-muted); }
+.areas span::before { content: "◆"; color: var(--green); margin-right: 8px; font-size: 6pt; vertical-align: 1px; }
+
+.tip { width: 8.5in; max-width: 100%; font-size: 13px; color: #2b332d; background: #fff; border-left: 4px solid var(--green); padding: 10px 14px; }
+
+@media print {
+  @page { size: letter; margin: 0; }
+  body { background: none; padding: 0; }
+  .deck { gap: 0; display: block; }
+  .fit { width: auto; height: auto !important; }
+  .fit > .page { transform: none !important; }
+  .page { box-shadow: none; break-after: page; }
+  .tip { display: none; }
+  .photo .ph { color: #B7C4BB; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="deck">
+<p class="tip"><b>Tip:</b> Click any grey photo box to drop in a job photo and preview how it looks. You can also click the photo captions and the "Prepared for" line on the cover to type in them.</p>
+
+<!-- PAGE 1 · COVER -->
+<div class="fit"><section class="page dark cover">
+  <div class="top">
+    <div class="left">
+      <img class="logo" src="assets/logo.png" alt="Qualified Carpentry LLC logo, Est. 2024, Crafting Excellence, Building Trust">
+      <div class="eyebrow">Portfolio of Work · Charleston, SC</div>
+      <h1>Carpentry done right, <span>the first time.</span></h1>
+      <p class="lead" style="color:var(--on-dark)">Remodeling, repairs, and finish carpentry for homeowners, property managers, and realtors across the greater Charleston area.</p>
+      <ul class="services">
+        <li>Custom cabinetry &amp; built-ins</li>
+        <li>Door &amp; window installation and repair</li>
+        <li>Trim, millwork &amp; historic repair-to-match</li>
+        <li>Whole-room remodels</li>
+        <li>Decks, porches &amp; outdoor structures</li>
+      </ul>
+    </div>
+    <label class="photo" tabindex="0"><span class="ph">Cover photo<br>your best finished project</span><input type="file" accept="image/*"></label>
+  </div>
+  <div class="bottom">
+    <div>
+      <div class="k">Prepared for</div>
+      <div class="prepared" contenteditable="true" spellcheck="false" aria-label="Prepared for">Property Managers &amp; Homeowners</div>
+    </div>
+    <div>
+      <div class="k">Call or text</div>
+      <div class="big">(843) 637-5342</div>
+    </div>
+    <div>
+      <div class="k">Licensed · Bonded · Insured</div>
+      <div class="v">SC License RBS-66406</div>
+    </div>
+  </div>
+</section></div>
+
+<!-- PAGE 2 · ABOUT -->
+<div class="fit"><section class="page">
+  <div class="runhead"><div class="brand"><img src="assets/logo.png" alt="">Qualified Carpentry LLC</div><div class="sec">About us</div></div>
+  <div class="about-grid">
+    <div>
+      <div class="eyebrow">Our story</div>
+      <h2 style="margin-top:8px">Built on precision. Driven by integrity.</h2>
+      <p class="lead" style="margin-top:14px">Qualified Carpentry LLC is a carpentry-centric remodeling company in the greater Charleston area. We offer the craftsmanship of a dedicated carpenter with the reliability and project management of a general contractor.</p>
+      <p style="margin-top:10px">When you hire us, you work directly with the owner and the craftsmen in your property. There are no layers of subcontractors and no disconnected foremen. You get accountable people who show up, communicate, and finish what they start.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">20+</div><div class="l">Years of hands-on carpentry and remodeling experience</div></div>
+        <div class="stat"><div class="n">2024</div><div class="l">Established in Charleston, South Carolina</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Licensed, bonded &amp; insured. SC License RBS-66406</div></div>
+      </div>
+      <div class="eyebrow" style="margin-bottom:12px">How we work</div>
+      <div class="pillars">
+        <div class="pillar"><h3>Precision is a promise</h3><p class="muted">A level that reads true, a seam that disappears, a joint that holds for generations. Those are our standards on every job.</p></div>
+        <div class="pillar"><h3>Collaboration is key</h3><p class="muted">We listen, advise honestly, and work alongside owners, managers, designers, and architects so the result fits the property.</p></div>
+        <div class="pillar"><h3>Integrity in every interaction</h3><p class="muted">Clear fixed-price proposals, on-schedule completion, and a jobsite we treat with respect.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="quote">
+        <p>“I learned the trade from my father, a carpenter who built his own custom millwork and cabinetry business. I was taught that good work solves problems and beautiful work inspires. That lesson has guided every project since.”</p>
+        <div class="who">Taylor Huntington · Owner &amp; Operator</div>
+      </div>
+      <div class="pm">
+        <h3>Why property managers trust us</h3>
+        <ul>
+          <li><b>Predictable outcomes</b>On budget and on schedule, to keep vacancy time short.</li>
+          <li><b>Proactive communication</b>Regular updates and photos without having to ask.</li>
+          <li><b>Problems caught early</b>Structural and framing issues found and flagged before they become costly repairs.</li>
+          <li><b>Vetted &amp; insured</b>Fully licensed, bonded, and insured for your protection and your owner's.</li>
+          <li><b>One point of contact</b>You deal directly with the owner from estimate to walkthrough.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Qualified Carpentry LLC · Charleston, SC</span><span>02</span></div>
+</section></div>
+
+<!-- PAGE 3 · SERVICES -->
+<div class="fit"><section class="page">
+  <div class="runhead"><div class="brand"><img src="assets/logo.png" alt="">Qualified Carpentry LLC</div><div class="sec">Services</div></div>
+  <div class="eyebrow">Signature services</div>
+  <h2 style="margin-top:8px">Where craft meets vision</h2>
+  <div class="svc-list">
+    <div class="svc">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <div><h3>Custom cabinetry &amp; built-ins</h3><p>Kitchen cabinetry, bookshelves, entertainment walls, and fireplace surrounds. Designed and built to fit the space, or built from your existing drawings.</p>
+      <div class="chips"><span>Built-in shelving</span><span>Fireplace surrounds</span><span>Pantries</span><span>Mudroom lockers</span></div></div>
+    </div>
+    <div class="svc">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <div><h3>Door installation &amp; repair</h3><p>Expert slab fitting and new-construction installs, plus repairs that get doors and windows working, sealed, and secured again.</p>
+      <div class="chips"><span>Hinged</span><span>Pivot</span><span>French</span><span>Dutch</span><span>Sliding</span><span>Pocket</span><span>Bi-fold</span><span>Accordion</span><span>Window repair</span></div></div>
+    </div>
+    <div class="svc">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <div><h3>Architectural trim &amp; millwork</h3><p>Trim packages that add character and value, including historic repair-to-match work that preserves original Charleston details instead of swapping in stock trim.</p>
+      <div class="chips"><span>Crown moulding</span><span>Wainscoting</span><span>Raised panel</span><span>Shiplap</span><span>Beadboard</span><span>Coffered ceilings</span></div></div>
+    </div>
+    <div class="svc">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <div><h3>Whole-room transformations</h3><p>Kitchens, bathrooms, laundry rooms, pantries, and garages. Anywhere custom millwork, precise framing, and clean finish work are needed.</p>
+      <div class="chips"><span>Kitchens</span><span>Bathrooms</span><span>Laundry</span><span>Garages</span><span>Unit turnovers</span></div></div>
+    </div>
+    <div class="svc">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <div><h3>Decks, porches &amp; outdoor structures</h3><p>Durable outdoor living spaces, framed right for the Lowcountry climate, plus repair of existing decks, stairs, and railings.</p>
+      <div class="chips"><span>New decks</span><span>Porches</span><span>Stairs &amp; railings</span><span>Rot repair</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Free estimates · (843) 637-5342</span><span>03</span></div>
+</section></div>
+
+<!-- PAGE 4 · FEATURED PROJECT -->
+<div class="fit"><section class="page">
+  <div class="runhead"><div class="brand"><img src="assets/logo.png" alt="">Qualified Carpentry LLC</div><div class="sec">Featured project</div></div>
+  <div class="feat-head">
+    <div>
+      <div class="eyebrow">Custom woodworking</div>
+      <h2 style="margin-top:8px">Arched built-ins &amp; fireplace wall</h2>
+      <p style="margin-top:10px" class="muted">A living room upgrade that added matching arched headers above existing built-in cabinetry on each side of the fireplace, trimmed to blend seamlessly with the original millwork.</p>
+    </div>
+    <dl class="facts">
+      <dt>Location</dt><dd>Hollywood, SC</dd>
+      <dt>Year</dt><dd>2026</dd>
+      <dt>Type</dt><dd>Residential · Finish carpentry</dd>
+      <dt>Scope</dt><dd>Design, fabrication &amp; install</dd>
+    </dl>
+  </div>
+  <div class="ba">
+    <label class="photo" tabindex="0"><span class="tag">Before</span><span class="ph">Before photo</span><input type="file" accept="image/*"></label>
+    <label class="photo" tabindex="0"><span class="tag">After</span><span class="ph">After photo</span><input type="file" accept="image/*"></label>
+  </div>
+  <div class="detail-row">
+    <label class="photo" tabindex="0"><span class="ph">Detail photo</span><input type="file" accept="image/*"></label>
+    <label class="photo" tabindex="0"><span class="ph">Detail photo</span><input type="file" accept="image/*"></label>
+    <label class="photo" tabindex="0"><span class="ph">Detail photo</span><input type="file" accept="image/*"></label>
+  </div>
+  <div class="scope">
+    <div>
+      <h3>What we did</h3>
+      <ol class="steps">
+        <li>Protected hardwood floors and furnishings before any work began.</li>
+        <li>Built a full-size template of the arch so both sides would match exactly.</li>
+        <li>Cut and assembled identical left and right arch headers with supporting frames.</li>
+        <li>Installed each arch plumb, level, and centered over the unit below, keeping shelf spacing even.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>The detail that matters</h3>
+      <p style="margin-top:8px">New trim moulding was run to the arch radius and matched to the existing built-in profile, then tied into the original side casings. The goal was for the arches to look like they had always been there.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Qualified Carpentry LLC · Charleston, SC</span><span>04</span></div>
+</section></div>
+
+<!-- PAGE 5 · GALLERY -->
+<div class="fit"><section class="page">
+  <div class="runhead"><div class="brand"><img src="assets/logo.png" alt="">Qualified Carpentry LLC</div><div class="sec">Recent work</div></div>
+  <div class="eyebrow">Project gallery</div>
+  <h2 style="margin-top:8px">A look at our craftsmanship</h2>
+  <div class="gallery">
+    <figure class="wide">
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <figcaption><b contenteditable="true">Custom built-ins</b><span contenteditable="true">Charleston, SC</span></figcaption>
+    </figure>
+    <figure>
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <figcaption><b contenteditable="true">Historic trim repair-to-match</b><span contenteditable="true">Charleston, SC</span></figcaption>
+    </figure>
+    <figure>
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <figcaption><b contenteditable="true">Door installation</b><span contenteditable="true">Mount Pleasant, SC</span></figcaption>
+    </figure>
+    <figure>
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <figcaption><b contenteditable="true">Window &amp; door repair</b><span contenteditable="true">James Island, SC</span></figcaption>
+    </figure>
+    <figure>
+      <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+      <figcaption><b contenteditable="true">Deck &amp; porch work</b><span contenteditable="true">West Ashley, SC</span></figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>More photos available on request</span><span>05</span></div>
+</section></div>
+
+<!-- PAGE 6 · PROCESS + CONTACT -->
+<div class="fit"><section class="page dark">
+  <div class="eyebrow">Our process</div>
+  <h2 style="margin-top:8px; color:#fff">Clarity from concept to completion</h2>
+  <p class="lead muted" style="margin-top:12px; max-width:5.6in">You always know what is happening on your property and what comes next.</p>
+  <div class="process">
+    <div><div class="n">01</div><h3>Discover</h3><p>We walk the property and learn your goals, timeline, and budget. A conversation, not a sales pitch.</p></div>
+    <div><div class="n">02</div><h3>Design &amp; plan</h3><p>You get a detailed written scope and a clear fixed-price proposal.</p></div>
+    <div><div class="n">03</div><h3>Build with care</h3><p>We protect the property, keep a clean site, and send regular updates.</p></div>
+    <div><div class="n">04</div><h3>Reveal &amp; refine</h3><p>A final walkthrough to make sure every detail meets the standard we agreed on.</p></div>
+  </div>
+  <div class="strip">
+    <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+    <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+    <label class="photo" tabindex="0"><span class="ph">Photo</span><input type="file" accept="image/*"></label>
+  </div>
+  <div class="contact">
+    <div class="rows">
+      <div><div class="k">Call or text</div><div class="phone">(843) 637-5342</div></div>
+      <div><div class="k">Email</div><div class="v">qualifiedcarpentryllc@gmail.com</div></div>
+      <div><div class="k">Website</div><div class="v">www.qualified-carpentry-llc.com</div></div>
+      <div><div class="k">Owner</div><div class="v">Taylor Huntington</div></div>
+    </div>
+    <div class="closing-logo"><img src="assets/logo.png" alt="Qualified Carpentry LLC logo"></div>
+  </div>
+  <div class="areas"><span>Charleston</span><span>Mount Pleasant</span><span>James Island</span><span>West Ashley</span><span>Greater Charleston Metro</span></div>
+  <p style="margin-top:22px; font-size:10.5pt; color:var(--on-dark)">Free estimates. Licensed, bonded &amp; insured. SC License RBS-66406.</p>
+  <div class="foot"><span>Qualified Carpentry LLC · Crafting excellence, building trust</span><span>06</span></div>
+</section></div>
+</main>
+
+<script>
+// Scale each letter-size sheet down to fit narrow screens.
+function fitPages() {
+  document.querySelectorAll('.fit').forEach(function (w) {
+    var p = w.firstElementChild;
+    var s = Math.min(1, w.clientWidth / p.offsetWidth);
+    p.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+    w.style.height = (p.offsetHeight * s) + 'px';
+  });
+}
+window.addEventListener('resize', fitPages);
+window.addEventListener('load', fitPages);
+fitPages();
+
+// Click a photo box to preview a job photo in it.
+document.querySelectorAll('.photo input').forEach(function (inp) {
+  inp.addEventListener('change', function () {
+    var f = inp.files && inp.files[0]; if (!f) return;
+    var box = inp.parentElement, r = new FileReader();
+    r.onload = function () {
+      var img = box.querySelector('img') || document.createElement('img');
+      img.src = r.result; img.alt = 'Project photo';
+      if (!img.parentNode) box.insertBefore(img, box.firstChild);
+      box.classList.add('filled');
+    };
+    r.readAsDataURL(f);
+  });
+});
+document.querySelectorAll('label.photo').forEach(function (l) {
+  l.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.querySelector('input').click(); } });
+});
+</script>
