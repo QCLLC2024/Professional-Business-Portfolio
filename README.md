@@ -6,3 +6,6 @@
 - **photos/** – put job photos here when you have them, so they can be added to the PDF.
 
 Photo boxes in the PDF are left blank on purpose so real job photos can be dropped in later.
+
+## Updating the PDF
+After editing portfolio.html, re-export the PDF: open it in Chrome, Print, Save as PDF, Paper size Letter, Margins None, Background graphics on. Replace Qualified-Carpentry-Portfolio.pdf with the result.
